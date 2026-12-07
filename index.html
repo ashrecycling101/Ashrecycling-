@@ -91,9 +91,21 @@
             animation: ashBgMarqueeRight 44s linear infinite;
             will-change: transform;
         }
+        @keyframes whiteNeonPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.45));
+            }
+            50% {
+                filter: drop-shadow(0 0 14px rgba(255, 255, 255, 1)) drop-shadow(0 0 32px rgba(255, 255, 255, 0.7));
+            }
+        }
+        .logo-white-neon {
+            animation: whiteNeonPulse 3s ease-in-out infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
             .ash-marquee-track-left,
-            .ash-marquee-track-right {
+            .ash-marquee-track-right,
+            .logo-white-neon {
                 animation: none;
                 transform: translate3d(0, 0, 0);
             }
@@ -108,70 +120,95 @@
             background: #3B5323;
             border-radius: 3px;
         }
+        #tv3d {
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        #tv3d:active {
+            cursor: grabbing;
+        }
     </style>
 </head>
 <body class="antialiased font-sans bg-obsidian text-slate-100">
 
+    <!-- Top Service Area Bar -->
+    <div class="bg-mossGreen/70 border-b border-neonGreen/25 text-xs py-2 px-4 text-center text-gray-200">
+        <span class="inline-flex items-center gap-1.5 font-medium">
+            <i class="ph-fill ph-map-pin text-neonGreen"></i>
+            Serving <strong class="text-white">Ventura, CA (93004)</strong> • Free Recycling for Members (TVs 65" &amp; Below) • Call/Text:
+            <a href="tel:+18053962780" class="text-neonGreen font-bold hover:underline">(805) 396-2780</a>
+        </span>
+    </div>
+
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-charcoal/95 backdrop-blur-md border-b border-forestGreen/40">
+    <nav id="main-nav" class="sticky top-0 w-full z-50 bg-charcoal/95 backdrop-blur-md border-b border-forestGreen/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20"> 
-                <div class="flex items-center">
-                    <span class="text-2xl font-bold tracking-tighter text-white">ASH <span class="text-neonGreen neon-glow">Recycling</span></span>
-                </div>
-                <div class="hidden md:flex items-center space-x-6">
-                    <a href="#home" class="text-gray-300 hover:text-neonGreen transition font-medium">Home</a>
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="flex items-center gap-2.5">
+                    <span class="text-2xl font-extrabold tracking-tighter text-white">ASH <span class="text-neonGreen neon-glow">Recycling</span></span>
+                </a>
+                <div class="hidden lg:flex items-center space-x-6 text-sm">
+                    <a href="#services" class="text-gray-300 hover:text-neonGreen transition font-medium">Services</a>
+                    <a href="#explode" class="text-gray-300 hover:text-neonGreen transition font-medium">3D Teardown</a>
+                    <a href="#about" class="text-gray-300 hover:text-neonGreen transition font-medium">About &amp; Gallery</a>
                     <a href="#memberships" class="text-gray-300 hover:text-neonGreen transition font-medium">Memberships</a>
-                    <a href="#scan-label" class="text-gray-300 hover:text-neonGreen transition font-medium flex items-center gap-1.5">
+                    <a href="#scan-label" class="text-gray-300 hover:text-neonGreen transition font-medium flex items-center gap-1">
                         <i class="ph-fill ph-camera text-neonGreen"></i> Scan Label
                     </a>
-                    <a href="#booking" class="text-gray-300 hover:text-neonGreen transition font-medium">Book Pickup</a>
-                    
-                    <!-- Separator Line -->
-                    <div class="w-px h-5 bg-forestGreen mx-2"></div>
-                    
-                    <!-- TekShawn & eBay Links -->
+                    <a href="#reviews" class="text-gray-300 hover:text-neonGreen transition font-medium">Reviews</a>
+                    <a href="#faq" class="text-gray-300 hover:text-neonGreen transition font-medium">FAQ</a>
+
+                    <div class="w-px h-5 bg-forestGreen"></div>
+
                     <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-amberGold transition flex items-center gap-1.5" title="TekShawn TV Repair">
-                        <i class="ph-fill ph-wrench text-lg"></i> <span class="text-sm font-semibold">TekShawn</span>
+                        <i class="ph-fill ph-wrench text-base text-amberGold"></i> <span class="font-semibold">TekShawn</span>
                     </a>
                     <a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-neonGreen transition flex items-center gap-1.5" title="Shop on eBay">
-                        <i class="ph-fill ph-shopping-bag text-lg"></i> <span class="text-sm font-semibold">eBay</span>
+                        <i class="ph-fill ph-shopping-bag text-base text-neonGreen"></i> <span class="font-semibold">eBay</span>
+                    </a>
+                    <a href="#booking" class="px-4 py-2.5 rounded-full bg-neonGreen hover:bg-brightNeon text-obsidian font-bold transition shadow-[0_0_15px_rgba(57,255,20,0.3)]">
+                        Book Pickup
                     </a>
                 </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2" aria-label="Open menu">
                         <i class="ph ph-list text-3xl"></i>
                     </button>
                 </div>
             </div>
         </div>
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-forestGreen/40">
-            <a href="#home" class="block px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-neonGreen">Home</a>
-            <a href="#memberships" class="block px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-neonGreen">Memberships</a>
-            <a href="#scan-label" class="px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-neonGreen flex items-center gap-2">
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-forestGreen/50 px-4 pt-2 pb-4 space-y-1">
+            <a href="#services" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">Services</a>
+            <a href="#explode" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">3D Teardown</a>
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">About &amp; Gallery</a>
+            <a href="#memberships" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">Memberships</a>
+            <a href="#scan-label" class="px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen flex items-center gap-2">
                 <i class="ph-fill ph-camera text-neonGreen"></i> Scan Product Label
             </a>
-            <a href="#booking" class="block px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-neonGreen">Book Pickup</a>
-            <div class="border-t border-forestGreen/40 my-1"></div>
-            <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-amberGold flex items-center gap-2">
-                <i class="ph-fill ph-wrench text-lg"></i> TekShawn TV Repair
-            </a>
-            <a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="px-4 py-3 text-sm text-gray-300 hover:bg-obsidian hover:text-neonGreen flex items-center gap-2">
-                <i class="ph-fill ph-shopping-bag text-lg"></i> Shop on eBay
-            </a>
+            <a href="#reviews" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">Customer Reviews</a>
+            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-obsidian hover:text-neonGreen">FAQs</a>
+            <a href="#booking" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-obsidian bg-neonGreen text-center mt-2">Book Pickup Now</a>
+            <div class="border-t border-forestGreen/40 my-2 pt-2 flex justify-around">
+                <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="py-2 text-sm text-amberGold flex items-center gap-1.5 font-semibold">
+                    <i class="ph-fill ph-wrench"></i> TekShawn Repair
+                </a>
+                <a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="py-2 text-sm text-neonGreen flex items-center gap-1.5 font-semibold">
+                    <i class="ph-fill ph-shopping-bag"></i> eBay Store
+                </a>
+            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-36 pb-20 md:pt-48 md:pb-32 px-4 relative overflow-hidden bg-obsidian">
+    <section id="home" class="pt-20 pb-24 md:pt-28 md:pb-32 px-4 relative overflow-hidden bg-obsidian">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl pointer-events-none opacity-20">
-            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-neonGreen rounded-full mix-blend-screen filter blur-[120px]"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-amberGold rounded-full mix-blend-screen filter blur-[120px]"></div>
+            <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-neonGreen rounded-full mix-blend-screen filter blur-[130px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-amberGold rounded-full mix-blend-screen filter blur-[130px]"></div>
         </div>
 
         <!-- Moving ASH RECYCLING Background Layer -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 flex flex-col justify-center gap-8 opacity-95" aria-hidden="true">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 flex flex-col justify-center gap-8 opacity-90" aria-hidden="true">
             <div class="ash-marquee-track-left items-center whitespace-nowrap -rotate-3">
                 <span class="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter uppercase ash-bg-word-outline mx-6">ASH RECYCLING</span>
                 <span class="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter uppercase ash-bg-word-outline mx-6">ASH RECYCLING</span>
@@ -192,30 +229,248 @@
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
-            <!-- Centered Ash Recycling Logo -->
-            <img src="https://i.ibb.co/XxJcCrgQ/logo-2-jpg.png" alt="Ash Electronics Recycling Logo" class="w-48 md:w-64 mb-8 object-contain">
-            
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mossGreen/40 text-neonGreen border border-neonGreen/60 text-sm font-semibold mb-6 shadow-sm">
-                Eco-Friendly E-Waste Solutions
+        <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
+            <!-- Logo with Clean White Neon Pulse -->
+            <img src="https://i.ibb.co/XxJcCrgQ/logo-2-jpg.png" alt="Ash Electronics Recycling Logo" class="w-44 md:w-56 mb-7 object-contain logo-white-neon rounded-2xl">
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mossGreen/50 text-neonGreen border border-neonGreen/50 text-xs sm:text-sm font-semibold mb-6">
+                <i class="ph-fill ph-recycle"></i> Responsible TV &amp; E-Waste Recovery • By TekShawn
             </div>
-            
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight text-white">
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight text-white">
                 Transforming Tech Waste into <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-brightNeon neon-glow">Sustainable Futures</span>
             </h1>
-            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-                Specialized TV parts recycling for a greener planet. We recover usable components and responsibly recycle the rest.
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Ventura County's trusted TV parts recycling hub. We harvest working circuit boards for reuse, partner with <strong class="text-white">TekShawn</strong> for repairs, and keep toxic e-waste out of landfills.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#booking" class="px-8 py-4 rounded-full bg-neonGreen hover:bg-brightNeon text-obsidian font-bold text-lg transition shadow-[0_0_25px_rgba(57,255,20,0.4)]">
-                    Book a Pickup Now
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+                <a href="#booking" class="px-8 py-4 rounded-full bg-neonGreen hover:bg-brightNeon text-obsidian font-bold text-base sm:text-lg transition shadow-[0_0_25px_rgba(57,255,20,0.4)] flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-calendar-check text-xl"></i> Book a Pickup Now
                 </a>
-                <a href="#scan-label" class="px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white font-bold text-lg border border-neonGreen/60 transition flex items-center justify-center gap-2">
-                    <i class="ph-fill ph-camera text-neonGreen"></i> Scan TV Label
+                <a href="#scan-label" class="px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white font-bold text-base sm:text-lg border border-neonGreen/60 transition flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-camera text-neonGreen text-xl"></i> Scan TV Label
                 </a>
-                <a href="#memberships" class="px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white font-bold text-lg border border-steelGray transition">
+                <a href="#memberships" class="px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white font-bold text-base sm:text-lg border border-steelGray transition flex items-center justify-center gap-2">
                     View Memberships
                 </a>
+            </div>
+
+            <!-- Quick Trust Metrics Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14 w-full max-w-4xl">
+                <div class="bg-charcoal/85 backdrop-blur border border-forestGreen/50 rounded-xl p-4">
+                    <p class="text-2xl font-extrabold text-neonGreen">FREE</p>
+                    <p class="text-xs text-gray-400 mt-1">Membership &amp; ≤65" Recycling</p>
+                </div>
+                <div class="bg-charcoal/85 backdrop-blur border border-forestGreen/50 rounded-xl p-4">
+                    <p class="text-2xl font-extrabold text-white">93004</p>
+                    <p class="text-xs text-gray-400 mt-1">Ventura County Local Service</p>
+                </div>
+                <div class="bg-charcoal/85 backdrop-blur border border-forestGreen/50 rounded-xl p-4">
+                    <p class="text-2xl font-extrabold text-amberGold">100%</p>
+                    <p class="text-xs text-gray-400 mt-1">Eco-Compliant Part Recovery</p>
+                </div>
+                <div class="bg-charcoal/85 backdrop-blur border border-forestGreen/50 rounded-xl p-4">
+                    <p class="text-2xl font-extrabold text-sky-400">4 Tiers</p>
+                    <p class="text-xs text-gray-400 mt-1">Flexible Member Perks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Exploded TV Teardown -->
+    <section id="explode" class="relative bg-obsidian border-t border-forestGreen/40" style="height:550vh">
+        <div id="xd-stage" class="sticky overflow-hidden" style="top:80px;height:calc(100vh - 80px)">
+            <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 35% 50%,rgba(57,255,20,.10),transparent 60%)"></div>
+            <canvas id="tv3d" class="absolute inset-0 w-full h-full"></canvas>
+
+            <!-- Top Title & Quick Toggle -->
+            <div class="absolute top-4 left-4 right-4 md:top-8 md:left-10 md:right-10 flex flex-wrap items-start justify-between gap-3 pointer-events-none">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-neonGreen">Interactive 3D Teardown</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white mt-1">Inside Your <span class="text-neonGreen neon-glow">TV</span></h2>
+                </div>
+                <div class="pointer-events-auto flex items-center gap-2">
+                    <button type="button" id="xd-toggle-btn" class="px-3.5 py-2 rounded-full bg-charcoal/90 hover:bg-mossGreen/60 border border-neonGreen/50 text-xs font-bold text-neonGreen flex items-center gap-1.5 shadow-lg transition">
+                        <i class="ph-fill ph-cube text-base"></i> <span id="xd-toggle-label">Explode TV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="xd-hint" class="hidden md:flex absolute left-1/3 -translate-x-1/2 bottom-6 text-xs text-gray-400 pointer-events-none items-center gap-1.5 bg-charcoal/80 px-3 py-1.5 rounded-full border border-steelGray/50">
+                <i class="ph ph-mouse-scroll text-base text-neonGreen"></i> Scroll to explode • Drag to rotate • Tap any part
+            </div>
+
+            <!-- Component Inspector Card -->
+            <div class="absolute bottom-3 left-3 right-3 md:left-auto md:right-10 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:w-[25rem] bg-charcoal/95 backdrop-blur border border-neonGreen/40 neon-box-glow rounded-2xl p-4 md:p-5">
+                <p id="xd-step" class="text-[11px] font-bold uppercase tracking-widest text-amberGold mb-1"></p>
+                <h3 id="xd-title" class="text-lg md:text-2xl font-bold text-white mb-2"></h3>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Common signs</p>
+                <p id="xd-faults" class="text-xs md:text-sm text-gray-300 leading-relaxed mb-2.5"></p>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-500">What we do</p>
+                <p id="xd-fix" class="text-xs md:text-sm text-gray-300 leading-relaxed mb-3.5"></p>
+                <a id="xd-cta" href="#booking" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neonGreen hover:bg-brightNeon text-obsidian font-bold text-xs md:text-sm transition"></a>
+                <div id="xd-dots" class="flex flex-wrap gap-1.5 mt-3.5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section id="services" class="py-20 bg-charcoal px-4 border-t border-forestGreen/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-neonGreen">What We Do</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-4 text-white">Our Core <span class="text-neonGreen neon-glow">Services</span></h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Whether your television is broken beyond repair, needs a replacement circuit board, or can be fixed by a certified technician, we have you covered.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1: E-Waste & TV Recycling -->
+                <div class="bg-obsidian rounded-2xl p-8 border border-neonGreen/40 neon-box-glow flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-mossGreen/50 border border-neonGreen/50 flex items-center justify-center text-neonGreen mb-6">
+                            <i class="ph-fill ph-recycle text-3xl"></i>
+                        </div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neonGreen/15 text-neonGreen mb-3">Free for Members ≤65"</span>
+                        <h3 class="text-2xl font-bold text-white mb-3">TV &amp; Electronics Recycling</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Safe, responsible disposal of flat-screen TVs, monitors, and home electronics in Ventura, CA (93004). TVs 65 inches and under are recycled completely free for registered members.
+                        </p>
+                    </div>
+                    <a href="#booking" class="inline-flex items-center gap-2 text-neonGreen font-bold text-sm hover:underline">
+                        Schedule a Recycling Pickup <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Tested OEM TV Parts -->
+                <div class="bg-obsidian rounded-2xl p-8 border border-steelGray hover:border-neonGreen transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-mossGreen/50 border border-neonGreen/50 flex items-center justify-center text-neonGreen mb-6">
+                            <i class="ph-fill ph-cpu text-3xl"></i>
+                        </div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-slate-800 text-gray-300 mb-3">Harvested &amp; Tested</span>
+                        <h3 class="text-2xl font-bold text-white mb-3">OEM TV Replacement Parts</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            We carefully extract, inspect, and test main boards, power supply boards, T-Con boards, and LED strips from cracked-screen TVs—supplying repair shops and DIYers worldwide via our eBay store.
+                        </p>
+                    </div>
+                    <a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-neonGreen font-bold text-sm hover:underline">
+                        Browse Parts on eBay <i class="ph ph-arrow-square-out"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: TekShawn Repair & Mounting -->
+                <div class="bg-obsidian rounded-2xl p-8 border border-amberGold/40 amber-glow flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-amberGold/15 border border-amberGold/40 flex items-center justify-center text-amberGold mb-6">
+                            <i class="ph-fill ph-wrench text-3xl"></i>
+                        </div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amberGold/15 text-amberGold mb-3">Partner Service</span>
+                        <h3 class="text-2xl font-bold text-white mb-3">TV Repair, Diagnostics &amp; Mounting</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Don't toss a fixable TV! Our sister company <strong class="text-white">TekShawn</strong> offers professional in-home diagnostics, board-level TV repairs, and wall-mounting—with exclusive discounts for Gold, Platinum &amp; Diamond members.
+                        </p>
+                    </div>
+                    <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-amberGold font-bold text-sm hover:underline">
+                        Visit TekShawn.com <i class="ph ph-arrow-square-out"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Simple 3-Step Process Strip -->
+            <div class="mt-14 bg-obsidian rounded-2xl p-6 md:p-8 border border-forestGreen/50">
+                <h3 class="text-center text-lg font-bold text-white mb-6 uppercase tracking-wider">How It Works in 3 Easy Steps</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-neonGreen text-obsidian font-extrabold flex items-center justify-center mb-3">1</div>
+                        <h4 class="font-bold text-white text-base">Pick a Tier &amp; Scan Label</h4>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">Join free in seconds and snap a quick photo of your TV's back model sticker.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-neonGreen text-obsidian font-extrabold flex items-center justify-center mb-3">2</div>
+                        <h4 class="font-bold text-white text-base">Book Drop-Off or Pickup</h4>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">Submit your request online or call <strong class="text-gray-200">(805) 396-2780</strong> to schedule in Ventura (93004).</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-neonGreen text-obsidian font-extrabold flex items-center justify-center mb-3">3</div>
+                        <h4 class="font-bold text-white text-base">Parts Reused, Waste Recycled</h4>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">Working boards are tested for reuse while remaining materials are responsibly recycled.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us & TV Parts Recovery Gallery -->
+    <section id="about" class="py-20 bg-obsidian px-4 border-t border-forestGreen/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberGold">About Ash Recycling</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white leading-tight">
+                        Giving Broken Electronics a <span class="text-neonGreen">Second Purpose</span>
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        Founded in <strong class="text-white">Ventura, California (93004)</strong> as the dedicated parts-recovery and sustainability division of <strong class="text-white">TekShawn</strong>, Ash Recycling bridges the gap between electronics repair and responsible e-waste management.
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Every year, thousands of flat-screen TVs are discarded simply because of a cracked screen or a single failed circuit board. Instead of letting usable hardware end up in landfills, our technicians carefully dismantle, test, and catalog functional OEM components—making affordable repairs possible while ensuring non-usable materials are recycled safely.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 bg-charcoal p-4 rounded-xl border border-steelGray/60">
+                            <i class="ph-fill ph-shield-check text-neonGreen text-2xl shrink-0"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Zero-Landfill Mindset</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Maximum component harvest before certified material recycling.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-charcoal p-4 rounded-xl border border-steelGray/60">
+                            <i class="ph-fill ph-handshake text-amberGold text-2xl shrink-0"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Local Ventura Roots</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Direct community support for 93004 residents &amp; TekShawn clients.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: TV Circuit Boards & Parts Recovery Photo Showcase -->
+                <div class="lg:col-span-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+                            <i class="ph-fill ph-images text-neonGreen"></i> Inside Our TV Repair &amp; Parts Recovery Operations
+                        </h3>
+                        <span class="text-[11px] text-gray-500">Ventura, CA</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="group relative rounded-xl overflow-hidden border border-steelGray bg-charcoal aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="TV main board and power supply circuit board testing" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-xs font-semibold text-white">1. Main &amp; Power Board Testing</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-xl overflow-hidden border border-steelGray bg-charcoal aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=80" alt="Clean extraction of TV internal components and T-Con boards" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-xs font-semibold text-white">2. TV Board &amp; Component Harvest</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-xl overflow-hidden border border-steelGray bg-charcoal aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=700&q=80" alt="Soldering and diagnostic repair on television circuit boards" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-xs font-semibold text-white">3. TV Circuit Diagnostics &amp; Repair</span>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-xl overflow-hidden border border-steelGray bg-charcoal aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=700&q=80" alt="Cataloged OEM TV replacement boards ready for reuse" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex items-end p-3">
+                                <span class="text-xs font-semibold text-white">4. Tested OEM Parts Inventory</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -224,31 +479,29 @@
     <section id="memberships" class="py-20 bg-charcoal px-4 border-t border-forestGreen/40">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white"><span class="text-neonGreen neon-glow">MEMBERSHIP PROGRAM</span></h2>
-                <p class="text-amberGold font-bold max-w-2xl mx-auto uppercase tracking-wide">Free Recycling & Exclusive Benefits for Ventura County (93004)</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-amberGold">Free to Join • Valid 6–12 Months</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-4 text-white"><span class="text-neonGreen neon-glow">MEMBERSHIP PROGRAM</span></h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Choose the package that fits your location and TV service needs. All memberships require <strong class="text-white">$0 upfront enrollment fee</strong>.
+                </p>
             </div>
 
             <!-- Program Banner / Graphic Showcase -->
-            <div class="mb-16 max-w-4xl mx-auto bg-obsidian rounded-2xl p-4 md:p-6 border border-neonGreen/50 neon-box-glow flex flex-col md:flex-row items-center gap-8">
+            <div class="mb-14 max-w-4xl mx-auto bg-obsidian rounded-2xl p-5 md:p-6 border border-neonGreen/50 neon-box-glow flex flex-col md:flex-row items-center gap-8">
                 <div class="w-full md:w-1/2 flex justify-center">
-                    <img src="https://i.ibb.co/nNtxNvbT/Whats-App-Image-2026-11-18-at-11-15-42-AM.jpg" alt="Ash Recycling Membership Program" class="rounded-xl max-h-[400px] object-cover shadow-lg border border-steelGray">
+                    <img src="https://i.ibb.co/yFb4ZcMB/Whats-App-Image-2026-11-16-at-11-27-17-AM-1.jpg" alt="Ash Recycling Membership Program" class="rounded-xl max-h-[380px] object-cover shadow-lg border border-steelGray">
                 </div>
                 <div class="w-full md:w-1/2 space-y-4">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-mossGreen/60 text-neonGreen text-xs font-bold uppercase border border-forestGreen">
-                        <i class="ph-fill ph-map-pin"></i> <span class="text-white">SERVICE AREA:</span> Ventura, CA (93004)
+                        <i class="ph-fill ph-map-pin"></i> <span class="text-white">PRIMARY SERVICE AREA:</span> Ventura, CA (93004)
                     </div>
-                    <h3 class="text-2xl font-bold text-white"><span class="text-amberGold">HOW TO JOIN</span></h3>
+                    <h3 class="text-2xl font-bold text-white"><span class="text-amberGold">HOW TO JOIN IN 60 SECONDS</span></h3>
                     <ul class="space-y-3 text-sm text-gray-300">
-                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">1</span> Visit Ash Recycling & explore our tiers</li>
-                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">2</span> Click Membership on your preferred package</li>
-                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">3</span> Fill out the registration form below</li>
-                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">4</span> Get confirmed as a member instantly!</li>
+                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">1</span> Compare Silver, Gold, Platinum, or Diamond below</li>
+                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">2</span> Click <strong>Apply Now</strong> on your chosen tier</li>
+                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">3</span> Enter your Ventura ZIP &amp; appliance details</li>
+                        <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen flex items-center justify-center font-bold text-xs border border-neonGreen/40">4</span> Start enjoying free ≤65" recycling &amp; member discounts!</li>
                     </ul>
-                    <div class="pt-2">
-                        <a href="#booking" class="inline-block px-6 py-3 rounded-lg bg-neonGreen hover:bg-brightNeon text-obsidian font-bold text-sm transition shadow-md">
-                            Register Now
-                        </a>
-                    </div>
                 </div>
             </div>
 
@@ -256,66 +509,79 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Silver Tier -->
                 <div class="bg-obsidian rounded-2xl p-6 border border-steelGray hover:border-brightNeon transition flex flex-col">
-                    <div class="flex justify-center mb-4"><i class="ph-fill ph-medal text-5xl text-steelGray"></i></div>
-                    <h3 class="text-2xl font-bold text-center text-slate-200 mb-6 uppercase">Silver</h3>
-                    <ul class="space-y-4 mb-8 flex-1 text-gray-300 text-sm">
-                        <li class="font-bold text-white border-b border-forestGreen pb-2">FREE MEMBERSHIP</li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Free recycling (65 inches and below)</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Member discount</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Valid for 6 months - 1 year</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Covers basic recycling services</span></li>
+                    <div class="text-center mb-4">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-800 text-gray-300 mb-3">Starter • Ventura 93004</span>
+                        <div class="flex justify-center mb-2"><i class="ph-fill ph-medal text-5xl text-steelGray"></i></div>
+                        <h3 class="text-2xl font-bold text-slate-200 uppercase">Silver</h3>
+                        <p class="text-xs text-gray-400 mt-1">Essential free recycling</p>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-gray-300 text-sm border-t border-forestGreen pt-4">
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span><strong>Free recycling</strong> (TVs 65" and below)</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Standard member discount</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Covers basic recycling services</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Valid for 6 months – 1 year</span></li>
                     </ul>
-                    <button class="open-modal-btn block w-full py-3 px-4 bg-metallicGray hover:bg-steelGray text-white text-center rounded-lg font-semibold transition" data-tier="Silver">Apply Now</button>
+                    <button class="open-modal-btn block w-full py-3 px-4 bg-metallicGray hover:bg-steelGray text-white text-center rounded-lg font-semibold transition" data-tier="Silver">Apply for Silver</button>
                 </div>
 
                 <!-- Gold Tier -->
-                <div class="bg-obsidian rounded-2xl p-6 border border-amberGold/50 hover:border-amberGold transition flex flex-col amber-glow">
-                    <div class="flex justify-center mb-4"><i class="ph-fill ph-medal text-5xl text-amberGold"></i></div>
-                    <h3 class="text-2xl font-bold text-center text-amberGold mb-6 uppercase">Gold</h3>
-                    <ul class="space-y-4 mb-8 flex-1 text-gray-300 text-sm">
-                        <li class="font-bold text-white border-b border-forestGreen pb-2">ALL SILVER BENEFITS +</li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg"></i> <span>Bigger member discount</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg"></i> <span>Discount on TV repair services</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg"></i> <span>TV pickup available (pickup fee applies)</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg"></i> <span>Valid for 6 months - 1 year</span></li>
+                <div class="bg-obsidian rounded-2xl p-6 border border-amberGold/60 hover:border-amberGold transition flex flex-col amber-glow relative">
+                    <div class="text-center mb-4">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amberGold/20 text-amberGold border border-amberGold/40 mb-3">Most Popular • 93004</span>
+                        <div class="flex justify-center mb-2"><i class="ph-fill ph-medal text-5xl text-amberGold"></i></div>
+                        <h3 class="text-2xl font-bold text-amberGold uppercase">Gold</h3>
+                        <p class="text-xs text-gray-400 mt-1">Recycling + repair savings</p>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-gray-300 text-sm border-t border-forestGreen pt-4">
+                        <li class="font-bold text-white text-xs uppercase tracking-wide">All Silver Benefits +</li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg shrink-0"></i> <span>Bigger member discount</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg shrink-0"></i> <span>Discount on TV repair services</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg shrink-0"></i> <span>TV pickup available (pickup fee applies)</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-amberGold mt-0.5 text-lg shrink-0"></i> <span>Valid for 6 months – 1 year</span></li>
                     </ul>
-                    <button class="open-modal-btn block w-full py-3 px-4 bg-amberGold hover:bg-deepAmber text-obsidian text-center rounded-lg font-bold transition" data-tier="Gold">Apply Now</button>
+                    <button class="open-modal-btn block w-full py-3 px-4 bg-amberGold hover:bg-deepAmber text-obsidian text-center rounded-lg font-bold transition" data-tier="Gold">Apply for Gold</button>
                 </div>
 
                 <!-- Platinum Tier -->
                 <div class="bg-gradient-to-b from-obsidian to-charcoal rounded-2xl p-6 relative platinum-glow flex flex-col">
-                    <div class="flex justify-center mb-4"><i class="ph-fill ph-medal text-5xl text-sky-400"></i></div>
-                    <h3 class="text-2xl font-bold text-center text-sky-400 mb-6 uppercase">Platinum</h3>
-                    <ul class="space-y-4 mb-8 flex-1 text-gray-300 text-sm">
-                        <li class="font-bold text-white border-b border-forestGreen pb-2">ALL GOLD BENEFITS +</li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg"></i> <span>Exclusive for Tekshawn customers outside the service area</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg"></i> <span>Member discount on additional services</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg"></i> <span>TV services available (pickup fee applies)</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg"></i> <span>Valid for 6 months - 1 year</span></li>
+                    <div class="text-center mb-4">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-3">Outside 93004 • TekShawn</span>
+                        <div class="flex justify-center mb-2"><i class="ph-fill ph-medal text-5xl text-sky-400"></i></div>
+                        <h3 class="text-2xl font-bold text-sky-400 uppercase">Platinum</h3>
+                        <p class="text-xs text-gray-400 mt-1">For TekShawn clients outside 93004</p>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-gray-300 text-sm border-t border-forestGreen pt-4">
+                        <li class="font-bold text-white text-xs uppercase tracking-wide">All Gold Benefits +</li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg shrink-0"></i> <span>Exclusive for <strong>TekShawn</strong> customers outside 93004</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg shrink-0"></i> <span>Discounts on additional services</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg shrink-0"></i> <span>TV services available (pickup fee applies)</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-sky-400 mt-0.5 text-lg shrink-0"></i> <span>Valid for 6 months – 1 year</span></li>
                     </ul>
-                    <button class="open-modal-btn block w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 text-white text-center rounded-lg font-semibold transition" data-tier="Platinum">Apply Now</button>
+                    <button class="open-modal-btn block w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 text-white text-center rounded-lg font-semibold transition" data-tier="Platinum">Apply for Platinum</button>
                 </div>
 
                 <!-- Diamond Tier -->
                 <div class="bg-obsidian rounded-2xl p-6 border border-neonGreen hover:border-brightNeon transition flex flex-col neon-box-glow">
-                    <div class="flex justify-center mb-4"><i class="ph-fill ph-diamond text-5xl text-neonGreen"></i></div>
-                    <h3 class="text-2xl font-bold text-center text-neonGreen mb-6 uppercase">Diamond</h3>
-                    <ul class="space-y-4 mb-8 flex-1 text-gray-300 text-sm">
-                        <li class="font-bold text-white border-b border-forestGreen pb-2">PREMIUM MEMBERSHIP</li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Free membership package (included)</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>TV services not free (starting at $100)</span></li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Includes Repair Services</span></li>
+                    <div class="text-center mb-4">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-neonGreen/20 text-neonGreen border border-neonGreen/40 mb-3">Full-Service VIP</span>
+                        <div class="flex justify-center mb-2"><i class="ph-fill ph-diamond text-5xl text-neonGreen"></i></div>
+                        <h3 class="text-2xl font-bold text-neonGreen uppercase">Diamond</h3>
+                        <p class="text-xs text-gray-400 mt-1">Repairs &amp; Move-In Relocation</p>
+                    </div>
+                    <ul class="space-y-3.5 mb-8 flex-1 text-gray-300 text-sm border-t border-forestGreen pt-4">
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Free membership enrollment</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Includes Repair Services (starting at $100)</span></li>
                         <li class="flex items-start gap-2 flex-col">
-                            <div class="flex gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Move in Special:</span></div>
+                            <div class="flex gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span><strong>Move-In Special:</strong></span></div>
                             <ul class="pl-7 text-xs text-gray-400 list-disc space-y-1">
-                                <li>TV consultation</li>
-                                <li>Relocate the TV</li>
-                                <li>Range of services we can provide</li>
+                                <li>In-home TV consultation</li>
+                                <li>Safe TV relocation &amp; setup</li>
+                                <li>Full range of custom TV services</li>
                             </ul>
                         </li>
-                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg"></i> <span>Valid for 6 months - 1 year</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Valid for 6 months – 1 year</span></li>
                     </ul>
-                    <button class="open-modal-btn block w-full py-3 px-4 bg-neonGreen hover:bg-brightNeon text-obsidian text-center font-bold transition shadow-[0_0_15px_rgba(57,255,20,0.3)]" data-tier="Diamond">Apply Now</button>
+                    <button class="open-modal-btn block w-full py-3 px-4 bg-neonGreen hover:bg-brightNeon text-obsidian text-center rounded-lg font-bold transition shadow-[0_0_15px_rgba(57,255,20,0.3)]" data-tier="Diamond">Apply for Diamond</button>
                 </div>
             </div>
         </div>
@@ -326,13 +592,13 @@
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mossGreen/40 text-neonGreen border border-neonGreen/50 text-xs font-bold uppercase tracking-wider mb-4">
-                    <i class="ph-fill ph-barcode"></i> Built-In Browser OCR & Email Verification
+                    <i class="ph-fill ph-barcode"></i> Smart Browser OCR &amp; Instant Verification
                 </div>
                 <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">
-                    Scan TV Model & <span class="text-neonGreen neon-glow">Serial Number</span>
+                    Scan TV Model &amp; <span class="text-neonGreen neon-glow">Serial Number</span>
                 </h2>
                 <p class="text-gray-300 max-w-2xl mx-auto">
-                    Snap or upload a photo of the back sticker on your TV. Our built-in OCR scanner reads the serial, model, and board codes right in your browser, and sends the photo link with your booking request.
+                    Not sure what parts or size your TV has? Snap or upload a photo of the back label. Our scanner auto-reads the model and serial number and attaches the photo directly to your booking request.
                 </p>
             </div>
 
@@ -344,19 +610,19 @@
                             <i class="ph-fill ph-camera text-neonGreen"></i> 1. Capture or Upload Sticker Photo
                         </h3>
                         <button type="button" id="loadSampleStickerBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-obsidian hover:bg-mossGreen/50 text-amberGold border border-amberGold/50 transition flex items-center gap-1.5">
-                            <i class="ph-fill ph-sparkle"></i> Load Sample TV Label
+                            <i class="ph-fill ph-sparkle"></i> Try Sample TV Label
                         </button>
                     </div>
 
                     <label for="stickerPhotoInput" id="dropZone" class="block cursor-pointer rounded-xl border-2 border-dashed border-steelGray hover:border-neonGreen bg-obsidian/80 p-6 text-center transition relative overflow-hidden">
                         <input type="file" id="stickerPhotoInput" accept="image/*" capture="environment" class="hidden">
-                        
+
                         <div id="uploadPromptView" class="space-y-3 py-4">
                             <div class="w-14 h-14 mx-auto rounded-full bg-mossGreen/40 border border-neonGreen/50 flex items-center justify-center text-neonGreen">
                                 <i class="ph-fill ph-camera-plus text-3xl"></i>
                             </div>
-                            <p class="text-white font-semibold">Take a photo or choose an image of the TV sticker</p>
-                            <p class="text-xs text-gray-400">Your photo link will be included in your booking email</p>
+                            <p class="text-white font-semibold">Tap to take a photo or upload TV sticker</p>
+                            <p class="text-xs text-gray-400">Your photo link will be automatically included in your booking email</p>
                         </div>
 
                         <div id="previewContainer" class="hidden relative">
@@ -375,7 +641,7 @@
 
                     <div class="mt-4 flex flex-wrap gap-3">
                         <button type="button" id="runScanBtn" class="flex-1 bg-neonGreen hover:bg-brightNeon text-obsidian font-bold py-3 px-4 rounded-lg transition flex items-center justify-center gap-2">
-                            <i class="ph-fill ph-scan text-lg"></i> Scan & Recognize Label
+                            <i class="ph-fill ph-scan text-lg"></i> Scan &amp; Recognize Label
                         </button>
                         <button type="button" id="clearScanBtn" class="px-4 py-3 rounded-lg bg-obsidian hover:bg-slate-800 text-gray-300 border border-steelGray font-semibold text-sm transition">
                             Reset
@@ -386,10 +652,10 @@
                 <!-- Right: Auto-Filled Form & Verification Actions -->
                 <div class="bg-charcoal rounded-2xl p-6 md:p-8 border border-steelGray">
                     <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                        <i class="ph-fill ph-check-square-offset text-amberGold"></i> 2. Auto-Filled Part Info
+                        <i class="ph-fill ph-check-square-offset text-amberGold"></i> 2. Verify &amp; Attach Part Details
                     </h3>
                     <p class="text-xs text-gray-400 mb-5">
-                        Fields auto-fill after scanning. Review or edit if needed, then click <strong class="text-white">Attach to Booking Request</strong> to send the photo link with your booking.
+                        Fields auto-fill after scanning. Edit anything if needed, then click <strong class="text-white">Attach to Booking Request</strong> below.
                     </p>
 
                     <form id="labelVerificationForm" class="space-y-4">
@@ -425,7 +691,7 @@
                         </div>
 
                         <div id="verificationSavedMsg" class="hidden bg-mossGreen/30 border border-neonGreen text-neonGreen px-4 py-3 rounded-lg text-sm font-medium">
-                            <i class="ph-fill ph-check-circle mr-1 align-middle"></i> Photo & scanned details attached to the Booking Request form below!
+                            <i class="ph-fill ph-check-circle mr-1 align-middle"></i> Photo &amp; scanned details attached to the Booking Request form below!
                         </div>
                     </form>
                 </div>
@@ -433,35 +699,175 @@
         </div>
     </section>
 
-    <!-- Policies & Terms Section -->
-    <section id="policies" class="py-20 bg-charcoal px-4 border-t border-forestGreen/40">
+    <!-- Testimonials Section (Thumbtack Verified Profile) -->
+    <section id="reviews" class="py-20 bg-charcoal px-4 border-t border-forestGreen/40">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <!-- Policy -->
-                <div class="bg-obsidian rounded-2xl p-8 border border-steelGray">
-                    <h3 class="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-                        <i class="ph-fill ph-file-text text-neonGreen"></i> Policy
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-neonGreen">Verified Customer Feedback</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-4 text-white">What Ventura Customers <span class="text-neonGreen neon-glow">Say</span></h2>
+                <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                    Backed by <strong class="text-white">TekShawn</strong>'s 5-star TV repair, mounting, and electronics service track record on Thumbtack.
+                </p>
+                <a href="https://www.thumbtack.com/profile/services/515121013646032903/reviews" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-obsidian hover:bg-slate-900 text-white font-bold text-sm border border-sky-400/60 shadow-[0_0_20px_rgba(56,189,248,0.2)] transition">
+                    <span class="flex items-center text-amberGold text-base">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </span>
+                    <span>Read Our Verified Reviews on Thumbtack</span>
+                    <i class="ph ph-arrow-square-out text-sky-400 text-lg"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-obsidian rounded-2xl p-7 border border-steelGray/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amberGold text-lg">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-sky-400 bg-sky-500/10 border border-sky-400/30 px-2.5 py-0.5 rounded-full">Thumbtack Client</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                            "Fast, honest TV diagnostics and super knowledgeable about internal boards. Instead of letting our old broken TV sit in the garage, they helped get everything sorted quickly and professionally."
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-forestGreen/40 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-mossGreen/60 text-neonGreen font-bold flex items-center justify-center text-sm">TV</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Verified Customer</p>
+                                <p class="text-xs text-gray-400">TV Repair &amp; Recycling • Ventura County</p>
+                            </div>
+                        </div>
+                        <a href="https://www.thumbtack.com/profile/services/515121013646032903/reviews" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline">Verify</a>
+                    </div>
+                </div>
+
+                <div class="bg-obsidian rounded-2xl p-7 border border-amberGold/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amberGold text-lg">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-sky-400 bg-sky-500/10 border border-sky-400/30 px-2.5 py-0.5 rounded-full">Thumbtack Client</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                            "Shawn and the team showed up right on time, explained whether our TV board could be repaired or recycled, and left everything spotless. Highly recommended for anyone in Ventura!"
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-forestGreen/40 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amberGold/20 text-amberGold font-bold flex items-center justify-center text-sm">93</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Verified Customer</p>
+                                <p class="text-xs text-gray-400">Ventura, CA (93004) • Gold Member</p>
+                            </div>
+                        </div>
+                        <a href="https://www.thumbtack.com/profile/services/515121013646032903/reviews" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline">Verify</a>
+                    </div>
+                </div>
+
+                <div class="bg-obsidian rounded-2xl p-7 border border-steelGray/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amberGold text-lg">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-neonGreen bg-neonGreen/10 border border-neonGreen/30 px-2.5 py-0.5 rounded-full">OEM Parts</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                            "Great communication and exact OEM replacement TV boards recovered and tested properly. Saved our 65-inch flat screen from ending up in the landfill."
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-forestGreen/40 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">AR</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Verified Buyer</p>
+                                <p class="text-xs text-gray-400">Ash Recycling Parts &amp; Service</p>
+                            </div>
+                        </div>
+                        <a href="https://www.thumbtack.com/profile/services/515121013646032903/reviews" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline">Verify</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs & Policies Section -->
+    <section id="faq" class="py-20 bg-obsidian px-4 border-t border-forestGreen/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberGold">Answers &amp; Guidelines</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-4 text-white">Frequently Asked <span class="text-neonGreen">Questions</span></h2>
+            </div>
+
+            <!-- Interactive FAQ Accordion -->
+            <div class="max-w-3xl mx-auto space-y-4 mb-16">
+                <details class="group bg-charcoal rounded-xl border border-steelGray open:border-neonGreen/60 transition" open>
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-white list-none">
+                        <span>Is TV recycling really free?</span>
+                        <i class="ph ph-caret-down text-neonGreen text-xl group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-forestGreen/30 pt-3">
+                        Yes! Membership is completely free to join, and recycling is <strong class="text-white">100% free for members in Ventura, CA (93004)</strong> for televisions <strong class="text-white">65 inches and below</strong>. TVs larger than 65 inches or requests outside 93004 carry a service/pickup fee.
+                    </div>
+                </details>
+
+                <details class="group bg-charcoal rounded-xl border border-steelGray open:border-neonGreen/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-white list-none">
+                        <span>What if I live outside Ventura 93004?</span>
+                        <i class="ph ph-caret-down text-neonGreen text-xl group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-forestGreen/30 pt-3">
+                        Standard free recycling is restricted to Ventura, CA (93004). If you live outside 93004—or if you are an existing <strong class="text-white">TekShawn</strong> repair customer outside the service area—you can apply for our <strong class="text-sky-400">Platinum Tier</strong>, where pickup and TV services remain available for a service fee.
+                    </div>
+                </details>
+
+                <details class="group bg-charcoal rounded-xl border border-steelGray open:border-neonGreen/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-white list-none">
+                        <span>Can you repair my TV instead of recycling it?</span>
+                        <i class="ph ph-caret-down text-neonGreen text-xl group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-forestGreen/30 pt-3">
+                        Recycling itself excludes free TV repairs, but our sister company <a href="https://www.tekshawn.com" target="_blank" class="text-amberGold underline font-semibold">TekShawn</a> specializes in TV diagnostics, board repairs, and wall mounting. <strong class="text-amberGold">Gold</strong> members get repair discounts, and <strong class="text-neonGreen">Diamond</strong> members receive repair &amp; move-in relocation packages starting at $100.
+                    </div>
+                </details>
+
+                <details class="group bg-charcoal rounded-xl border border-steelGray open:border-neonGreen/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-white list-none">
+                        <span>Why should I scan my TV's back sticker before booking?</span>
+                        <i class="ph ph-caret-down text-neonGreen text-xl group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-forestGreen/30 pt-3">
+                        Scanning the back label lets our team verify your TV's exact brand, screen size, and internal board compatibility right away—speeding up pickup approval and helping us know whether recoverable OEM parts can be saved.
+                    </div>
+                </details>
+            </div>
+
+            <!-- Policy & Terms Cards -->
+            <div id="policies" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-charcoal rounded-2xl p-8 border border-steelGray">
+                    <h3 class="text-xl font-bold mb-5 text-white flex items-center gap-3">
+                        <i class="ph-fill ph-file-text text-neonGreen text-2xl"></i> Membership &amp; Recycling Policy
                     </h3>
-                    <ul class="space-y-4 text-sm text-gray-300 leading-relaxed">
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Recycling is free for members.</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Recycling excludes TV repair services.</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Membership is valid for 6 months - 1 year (Covers all membership levels).</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Services are only available in Ventura, CA (93004).</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>If you move outside Ventura, there will be a fee for services.</span></li>
+                    <ul class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Recycling is free for registered members.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Free recycling excludes TV repair services.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Membership is valid for 6 months – 1 year across all tiers.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Standard services apply to Ventura, CA (93004); requests outside Ventura incur a service fee.</span></li>
                         <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>TVs 65 inches and below are free to recycle (larger than 65 inches will be charged).</span></li>
                     </ul>
                 </div>
 
-                <!-- Terms & Conditions -->
-                <div class="bg-obsidian rounded-2xl p-8 border border-steelGray">
-                    <h3 class="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-                        <i class="ph-fill ph-shield-check text-neonGreen"></i> Terms & Conditions
+                <div class="bg-charcoal rounded-2xl p-8 border border-steelGray">
+                    <h3 class="text-xl font-bold mb-5 text-white flex items-center gap-3">
+                        <i class="ph-fill ph-shield-check text-neonGreen text-2xl"></i> Terms &amp; Conditions
                     </h3>
-                    <ul class="space-y-4 text-sm text-gray-300 leading-relaxed">
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Free membership. No payment required.</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Only for Ventura, CA (93004). If the member moves outside Ventura, there will be a fee whenever they request services.</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Recycling is free for 65 inches and below. Larger than 65 inches will be charged.</span></li>
-                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>We are not responsible for any damage if another technician works on the TV.</span></li>
+                    <ul class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Free membership enrollment — no payment required to join.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Valid primarily in Ventura, CA (93004). Moving outside Ventura adds a standard travel/service fee.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Free recycling applies strictly to TVs 65 inches and under.</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-neonGreen mt-0.5 text-lg shrink-0"></i> <span>Ash Recycling &amp; TekShawn are not responsible for prior damage caused by third-party technicians.</span></li>
                     </ul>
                 </div>
             </div>
@@ -469,78 +875,54 @@
     </section>
 
     <!-- Book a Pickup & Info Section -->
-    <section id="booking" class="py-20 bg-obsidian relative px-4 border-t border-forestGreen/40">
+    <section id="booking" class="py-20 bg-charcoal relative px-4 border-t border-forestGreen/40">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
                 <!-- Info Side -->
                 <div>
-                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Our Services & <span class="text-neonGreen">Booking</span></h2>
+                    <span class="text-xs font-bold uppercase tracking-widest text-neonGreen">Schedule Service</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-6 text-white">Request a <span class="text-neonGreen">Pickup</span></h2>
                     <p class="text-lg text-gray-300 mb-8 leading-relaxed">
-                        At Ash Recycling, we ensure your old electronics don't just end up in a landfill. Explore our partner services below, or request a recycling pickup.
+                        Ready to clear out old TVs or electronics? Fill out the booking request form, or reach us directly by phone or WhatsApp at <a href="tel:+18053962780" class="text-neonGreen font-bold hover:underline">(805) 396-2780</a>.
                     </p>
-                    
-                    <!-- Options Cards -->
-                    <div class="mb-10 grid grid-cols-1 gap-5">
-                        
-                        <!-- Label Scanner Card -->
-                        <div class="bg-charcoal border border-neonGreen/40 p-6 rounded-xl hover:border-neonGreen transition shadow-lg neon-box-glow">
+
+                    <div class="mb-8 grid grid-cols-1 gap-5">
+                        <!-- Label Scanner Quick Shortcut -->
+                        <div class="bg-obsidian border border-neonGreen/40 p-6 rounded-xl hover:border-neonGreen transition neon-box-glow">
                             <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-lg">
-                                <i class="ph-fill ph-camera text-neonGreen text-2xl"></i> Scan Your TV Sticker Label
+                                <i class="ph-fill ph-camera text-neonGreen text-2xl"></i> Have Your TV Nearby?
                             </h4>
-                            <p class="text-gray-400 text-sm mb-4">Snap a photo of your TV's model and serial number sticker. Its photo link is sent straight to your booking email so our team can verify it immediately.</p>
+                            <p class="text-gray-400 text-sm mb-4">Scan the model &amp; serial sticker first so its photo link attaches automatically to your request.</p>
                             <a href="#scan-label" class="inline-flex justify-center items-center gap-2 px-5 py-2.5 bg-neonGreen hover:bg-brightNeon text-obsidian font-bold rounded-lg transition text-sm">
-                                Open Label Scanner <i class="ph ph-arrow-right"></i>
+                                Open Label Scanner <i class="ph ph-arrow-up"></i>
                             </a>
                         </div>
 
                         <!-- TekShawn Card -->
-                        <div class="bg-charcoal border border-amberGold/40 p-6 rounded-xl hover:border-amberGold transition shadow-lg amber-glow">
+                        <div class="bg-obsidian border border-amberGold/40 p-6 rounded-xl hover:border-amberGold transition amber-glow">
                             <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-lg">
-                                <i class="ph-fill ph-wrench text-amberGold text-2xl"></i> Need TV Repair & Diagnostics?
+                                <i class="ph-fill ph-wrench text-amberGold text-2xl"></i> Need TV Repair Instead?
                             </h4>
-                            <p class="text-gray-400 text-sm mb-4">Before recycling your device, see if it can be saved! TekShawn provides expert TV repairs, advanced diagnostics, and mounting services.</p>
-                            <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-5 py-2.5 bg-obsidian hover:bg-slate-800 text-amberGold font-bold rounded-lg border border-amberGold transition text-sm">
+                            <p class="text-gray-400 text-sm mb-4">TekShawn provides expert TV repairs, diagnostics, and wall mounting across Ventura County.</p>
+                            <a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-5 py-2.5 bg-charcoal hover:bg-slate-800 text-amberGold font-bold rounded-lg border border-amberGold transition text-sm">
                                 Visit TekShawn.com <i class="ph ph-arrow-right"></i>
                             </a>
                         </div>
-
-                        <!-- eBay Card -->
-                        <div class="bg-charcoal border border-neonGreen/40 p-6 rounded-xl hover:border-neonGreen transition shadow-lg neon-box-glow">
-                            <h4 class="text-white font-bold mb-2 flex items-center gap-2 text-lg">
-                                <i class="ph-fill ph-shopping-bag text-neonGreen text-2xl"></i> Looking for Replacement Parts?
-                            </h4>
-                            <p class="text-gray-400 text-sm mb-4">We safely recover functional TV components and supply them directly to repair shops and tech enthusiasts globally.</p>
-                            <a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-5 py-2.5 bg-obsidian hover:bg-slate-800 text-neonGreen font-bold rounded-lg border border-neonGreen transition text-sm">
-                                Shop on eBay <i class="ph ph-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-charcoal p-6 rounded-xl border border-steelGray">
-                        <h4 class="font-bold text-white mb-4 flex items-center gap-2">
-                            <i class="ph-fill ph-recycle text-neonGreen text-xl"></i> How recycling pickup works
-                        </h4>
-                        <ol class="space-y-4 text-gray-400 text-sm">
-                            <li class="flex gap-3"><span class="bg-obsidian w-6 h-6 rounded-full flex items-center justify-center font-bold text-neonGreen shrink-0 border border-forestGreen">1</span> Scan your TV label and fill out the booking form.</li>
-                            <li class="flex gap-3"><span class="bg-obsidian w-6 h-6 rounded-full flex items-center justify-center font-bold text-neonGreen shrink-0 border border-forestGreen">2</span> We arrive and safely transport your electronics.</li>
-                            <li class="flex gap-3"><span class="bg-obsidian w-6 h-6 rounded-full flex items-center justify-center font-bold text-neonGreen shrink-0 border border-forestGreen">3</span> Parts are extracted, tested, and resold on eBay.</li>
-                            <li class="flex gap-3"><span class="bg-obsidian w-6 h-6 rounded-full flex items-center justify-center font-bold text-neonGreen shrink-0 border border-forestGreen">4</span> Non-reusable materials are ethically recycled.</li>
-                        </ol>
                     </div>
                 </div>
 
                 <!-- Form Side -->
-                <div class="bg-charcoal p-8 md:p-10 rounded-2xl border border-steelGray shadow-2xl relative sticky top-28">
-                    <div class="absolute -top-3 -right-3 w-20 h-20 bg-neonGreen/15 rounded-full blur-xl pointer-events-none"></div>
-                    <h3 class="text-2xl font-bold mb-6 text-white">Booking Request</h3>
+                <div class="bg-obsidian p-8 md:p-10 rounded-2xl border border-steelGray shadow-2xl relative sticky top-28">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Booking Request</h3>
+                    <p class="text-xs text-gray-400 mb-6">We respond quickly via email, phone, or WhatsApp.</p>
 
                     <!-- Attached Photo Badge inside Booking Request -->
-                    <div id="bookingAttachedPhotoBanner" class="hidden mb-5 p-3.5 rounded-xl bg-obsidian border border-neonGreen/50 flex items-center justify-between gap-3">
+                    <div id="bookingAttachedPhotoBanner" class="hidden mb-5 p-3.5 rounded-xl bg-charcoal border border-neonGreen/50 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             <img id="bookingAttachedThumb" src="" alt="Attached TV Sticker" class="w-14 h-12 rounded-lg object-cover border border-steelGray shrink-0">
                             <div class="min-w-0">
                                 <p class="text-xs font-bold text-neonGreen flex items-center gap-1">
-                                    <i class="ph-fill ph-paperclip"></i> TV Sticker Photo Ready to Send
+                                    <i class="ph-fill ph-paperclip"></i> TV Sticker Photo Attached
                                 </p>
                                 <p id="bookingAttachedSummary" class="text-xs text-gray-300 truncate mt-0.5"></p>
                             </div>
@@ -550,55 +932,56 @@
                         </button>
                     </div>
 
-                    <form id="pickupForm" class="space-y-5">
+                    <form id="pickupForm" class="space-y-4">
                         <input type="hidden" name="_subject" value="New Booking Request with TV Label Scan">
                         <input type="hidden" name="scanned_brand" id="booking-scanned-brand">
                         <input type="hidden" name="scanned_model" id="booking-scanned-model">
                         <input type="hidden" name="scanned_serial" id="booking-scanned-serial">
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-1">First Name</label>
-                                <input type="text" name="first_name" id="booking-fname" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                                <label class="block text-sm font-medium text-gray-300 mb-1">First Name</label>
+                                <input type="text" name="first_name" id="booking-fname" required class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-1">Last Name</label>
-                                <input type="text" name="last_name" id="booking-lname" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                                <label class="block text-sm font-medium text-gray-300 mb-1">Last Name</label>
+                                <input type="text" name="last_name" id="booking-lname" required class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                             </div>
                         </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-1">Email Address</label>
-                            <input type="email" name="email" id="booking-email" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                                <input type="email" name="email" id="booking-email" required class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1">Phone Number</label>
+                                <input type="tel" name="phone" id="booking-phone" required class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                            </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-1">Phone Number</label>
-                            <input type="tel" name="phone" id="booking-phone" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-1">Select Tier</label>
-                            <select name="membership_tier" id="booking-tier" class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition appearance-none">
-                                <option value="none">No Membership Yet</option>
-                                <option value="silver">Silver Tier</option>
-                                <option value="gold">Gold Tier</option>
-                                <option value="platinum">Platinum Tier</option>
-                                <option value="diamond">Diamond Tier</option>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Membership Package</label>
+                            <select name="membership_tier" id="booking-tier" class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                                <option value="none">No Membership Yet (Sign Me Up)</option>
+                                <option value="silver">Silver Tier (Free • ≤65" Ventura 93004)</option>
+                                <option value="gold">Gold Tier (Free • Recycling + Repair Discount)</option>
+                                <option value="platinum">Platinum Tier (TekShawn Clients Outside 93004)</option>
+                                <option value="diamond">Diamond Tier (Repair &amp; Move-In Special)</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-1">Items for Pickup & Message</label>
-                            <textarea name="message" id="booking-message" rows="4" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition resize-none" placeholder="E.g., 3 Flat screen TVs, 2 monitors..."></textarea>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Items for Pickup, Screen Size &amp; Address/ZIP</label>
+                            <textarea name="message" id="booking-message" rows="4" required class="w-full bg-charcoal border border-steelGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition resize-none" placeholder="E.g., One 55-inch Samsung TV in Ventura 93004, preferred pickup day..."></textarea>
                         </div>
 
-                        <button type="submit" id="booking-submit-btn" class="w-full bg-neonGreen hover:bg-brightNeon text-obsidian font-bold py-4 px-6 rounded-lg transition mt-4 flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(57,255,20,0.3)]">
-                            Submit Request <i class="ph ph-paper-plane-right"></i>
+                        <button type="submit" id="booking-submit-btn" class="w-full bg-neonGreen hover:bg-brightNeon text-obsidian font-bold py-4 px-6 rounded-lg transition mt-2 flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(57,255,20,0.3)]">
+                            Submit Booking Request <i class="ph ph-paper-plane-right"></i>
                         </button>
-                        
+
                         <div id="booking-success" class="hidden bg-mossGreen/30 border border-neonGreen text-neonGreen p-4 rounded-lg text-center font-medium mt-2 transition-all">
-                            <i class="ph ph-check-circle text-xl align-middle mr-1"></i> Request & sticker photo link sent to our email! We'll be in touch soon.
+                            <i class="ph ph-check-circle text-xl align-middle mr-1"></i> Request &amp; sticker photo link sent! We'll be in touch soon.
                         </div>
                     </form>
                 </div>
@@ -607,31 +990,29 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-charcoal pt-16 pb-8 border-t border-forestGreen/40 px-4">
+    <footer class="bg-obsidian pt-16 pb-8 border-t border-forestGreen/40 px-4">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <!-- Brand -->
                 <div>
                     <span class="block text-3xl font-bold tracking-tighter text-white mb-4">ASH <span class="text-neonGreen">Recycling</span></span>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
-                        Leading the way in sustainable e-waste management. We recycle TV parts responsibly and supply global repair networks via our eBay store.
+                        Sustainable TV parts recovery and e-waste recycling in Ventura, CA (93004). Powered by TekShawn.
                     </p>
                 </div>
-                
-                <!-- Quick Links -->
+
                 <div>
                     <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#home" class="hover:text-neonGreen transition">Home</a></li>
+                        <li><a href="#services" class="hover:text-neonGreen transition">Core Services</a></li>
+                        <li><a href="#about" class="hover:text-neonGreen transition">About Us &amp; Gallery</a></li>
                         <li><a href="#memberships" class="hover:text-neonGreen transition">Memberships</a></li>
                         <li><a href="#scan-label" class="hover:text-neonGreen transition">Scan TV Label</a></li>
-                        <li><a href="#booking" class="hover:text-neonGreen transition">Book a Pickup</a></li>
-                        <li><a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="hover:text-neonGreen transition flex items-center gap-1">eBay Store <i class="ph ph-arrow-square-out text-xs"></i></a></li>
-                        <li><a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="hover:text-amberGold transition flex items-center gap-1">TekShawn TV Repair & Diagnostics <i class="ph ph-arrow-square-out text-xs"></i></a></li>
+                        <li><a href="#faq" class="hover:text-neonGreen transition">FAQs &amp; Policies</a></li>
+                        <li><a href="https://www.ebay.com/usr/ash-recycling" target="_blank" rel="noopener noreferrer" class="hover:text-neonGreen transition flex items-center gap-1">eBay Parts Store <i class="ph ph-arrow-square-out text-xs"></i></a></li>
+                        <li><a href="https://www.tekshawn.com" target="_blank" rel="noopener noreferrer" class="hover:text-amberGold transition flex items-center gap-1">TekShawn TV Repair <i class="ph ph-arrow-square-out text-xs"></i></a></li>
                     </ul>
                 </div>
 
-                <!-- Contact Info -->
                 <div>
                     <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contact Us</h4>
                     <ul class="space-y-4 text-sm text-gray-400">
@@ -645,15 +1026,15 @@
                         <li class="flex items-start gap-3">
                             <i class="ph ph-phone text-neonGreen text-xl mt-0.5"></i>
                             <div>
-                                <span class="block text-xs text-gray-500 font-semibold mb-0.5">MOBILE</span>
+                                <span class="block text-xs text-gray-500 font-semibold mb-0.5">MOBILE / WHATSAPP</span>
                                 <a href="tel:+18053962780" class="hover:text-white transition">+1 (805) 396-2780</a>
                             </div>
                         </li>
                         <li class="flex items-start gap-3">
-                            <i class="ph ph-globe text-neonGreen text-xl mt-0.5"></i>
+                            <i class="ph ph-map-pin text-neonGreen text-xl mt-0.5"></i>
                             <div>
-                                <span class="block text-xs text-gray-500 font-semibold mb-0.5">WEBSITE</span>
-                                <a href="http://www.ash-recycling.com" target="_blank" class="hover:text-white transition">www.ash-recycling.com</a>
+                                <span class="block text-xs text-gray-500 font-semibold mb-0.5">SERVICE AREA</span>
+                                <span>Ventura, CA (93004) • <a href="http://www.ash-recycling.com" target="_blank" class="hover:text-white transition">www.ash-recycling.com</a></span>
                             </div>
                         </li>
                     </ul>
@@ -661,13 +1042,13 @@
             </div>
 
             <div class="border-t border-forestGreen/40 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500 text-sm">
-                    &copy; <span id="year"></span> Ash Recycling. All rights reserved.
+                <p class="text-gray-400 text-sm text-center md:text-left">
+                    &copy; <span id="year"></span> <strong class="text-white">Ash Recycling</strong> by <strong class="text-white">TekShawn</strong>. All Rights Reserved.
                 </p>
-                <div class="flex gap-4">
-                    <a href="https://www.facebook.com/profile.php?id=61584873819481#" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:opacity-80 transition transform hover:scale-110"><i class="ph-fill ph-facebook-logo text-3xl"></i></a>
-                    <a href="https://www.instagram.com/tekshawn_" target="_blank" rel="noopener noreferrer" class="text-[#E4405F] hover:opacity-80 transition transform hover:scale-110"><i class="ph-fill ph-instagram-logo text-3xl"></i></a>
-                    <a href="https://wa.me/18053962780" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:opacity-80 transition transform hover:scale-110"><i class="ph-fill ph-whatsapp-logo text-3xl"></i></a>
+                <div class="flex items-center gap-4">
+                    <a href="https://www.facebook.com/profile.php?id=61584873819481#" target="_blank" rel="noopener noreferrer" class="text-[#1877F2] hover:opacity-80 transition transform hover:scale-110" aria-label="Facebook"><i class="ph-fill ph-facebook-logo text-3xl"></i></a>
+                    <a href="https://www.instagram.com/tekshawn_" target="_blank" rel="noopener noreferrer" class="text-[#E4405F] hover:opacity-80 transition transform hover:scale-110" aria-label="Instagram"><i class="ph-fill ph-instagram-logo text-3xl"></i></a>
+                    <a href="https://wa.me/18053962780" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:opacity-80 transition transform hover:scale-110" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo text-3xl"></i></a>
                 </div>
             </div>
         </div>
@@ -682,10 +1063,10 @@
                     <i class="ph ph-x text-2xl"></i>
                 </button>
             </div>
-            
+
             <div class="p-6">
-                <p class="text-sm text-gray-400 mb-6">Please provide your details below. Note that standard pickups are restricted to Ventura County 93004.</p>
-                
+                <p class="text-sm text-gray-400 mb-5">Free enrollment. Standard free recycling applies to Ventura County 93004 (TVs 65" and below).</p>
+
                 <div id="modal-success" class="hidden bg-mossGreen/30 border border-neonGreen text-neonGreen p-4 rounded-lg text-center font-medium mb-4 transition-all">
                     <i class="ph ph-check-circle text-xl align-middle mr-1"></i> Application submitted successfully!
                 </div>
@@ -693,33 +1074,33 @@
                 <form id="membershipForm" class="space-y-4">
                     <input type="hidden" name="_subject" value="New Membership Application">
                     <input type="hidden" id="selectedTier" name="tier">
-                    
+
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Full Name</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
                         <input type="text" name="name" id="mem-name" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                     </div>
-                    
+
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Email Address</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
                         <input type="email" name="email" id="mem-email" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Mobile Number</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Mobile Number</label>
                         <input type="tel" name="phone" id="mem-phone" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Full Address (Include ZIP)</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Full Address (Include ZIP)</label>
                         <textarea name="address" id="mem-address" rows="2" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition resize-none"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Appliance Type (e.g., Flat Screen TV, Washer)</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Appliance Type &amp; Size (e.g., 55" Flat Screen TV)</label>
                         <input type="text" name="appliance_type" id="mem-appliance" required class="w-full bg-obsidian border border-steelGray rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
                     </div>
 
-                    <div class="pt-4 flex gap-3">
+                    <div class="pt-3 flex gap-3">
                         <button type="button" id="cancelModalBtn" class="flex-1 bg-steelGray hover:bg-slate-600 text-white font-semibold py-3 px-4 rounded-lg transition">
                             Cancel
                         </button>
@@ -755,7 +1136,7 @@
                         <i class="ph-fill ph-sparkle text-xs"></i>
                     </div>
                     <div class="bg-charcoal border border-steelGray/60 text-gray-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 leading-relaxed">
-                        Hi! 👋 Have questions about TV recycling, membership tiers, or Ventura County (93004) pickups? Ask me anything!
+                        Hi! Have questions about TV recycling, membership tiers, or Ventura County (93004) pickups? Ask me anything!
                     </div>
                 </div>
                 <div id="quick-questions" class="flex flex-wrap gap-1.5 pl-9 pt-1">
@@ -819,7 +1200,7 @@
                 const tier = btn.getAttribute('data-tier');
                 modalTierName.textContent = tier + ' Package';
                 selectedTierInput.value = tier;
-                
+
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 setTimeout(() => {
@@ -836,7 +1217,7 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 membershipForm.reset();
-            }, 300); 
+            }, 300);
         };
 
         closeBtn.addEventListener('click', closeModal);
@@ -882,7 +1263,7 @@
         const IMGBB_API_KEY = "e866be2f984c1e3d66740513b558c8b0";
         handleFormSubmit(document.getElementById('membershipForm'), document.getElementById('modal-submit-btn'), document.getElementById('modal-success'), myEndpoint);
 
-        // TV Label Scan (100% Free Client-Side Tesseract OCR + Smart TV Pattern Parser) & ImgBB Link Emailer
+        // TV Label Scan (Free Client-Side Tesseract OCR + Smart TV Pattern Parser) & ImgBB Link Emailer
         const stickerPhotoInput = document.getElementById('stickerPhotoInput');
         const uploadPromptView = document.getElementById('uploadPromptView');
         const previewContainer = document.getElementById('previewContainer');
@@ -920,13 +1301,11 @@
                         height = Math.round((height * maxWidth) / width);
                         width = maxWidth;
                     }
-
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
-
                     canvas.toBlob(
                         (blob) => {
                             const safeName = fileName.replace(/\.[^.]+$/, '') + '.jpg';
@@ -940,7 +1319,6 @@
             });
         };
 
-        // Pre-process sticker image (grayscale + contrast boost) for sharper OCR reading
         const enhanceImageForOCR = (dataUrl) => {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -963,16 +1341,13 @@
             });
         };
 
-        // Smart TV Sticker Parser (extracts Brand, Model, Serial & Onn FD/M24054-MT patterns)
         const extractTvDetailsFromOcrText = (rawText) => {
             const cleanText = (rawText || '').replace(/\r/g, '\n');
             const upper = cleanText.toUpperCase();
 
-            // 1. Detect Board / Chassis Code (e.g. M24054-MT, M24086-MT, BN41-...)
             const boardMatch = upper.match(/\b(M\d{5}-[A-Z]{2}|BN\d{2}-[A-Z0-9-]+|EAX\d{8})\b/);
             const boardCode = boardMatch ? boardMatch[1] : '';
 
-            // 2. Detect Serial Number (e.g. S/N: FD2403542G55000442 or generic S/N)
             let serialNumber = '';
             const fdSerialMatch = upper.match(/\b(FD[A-Z0-9]{10,18})\b/);
             const labeledSerialMatch = upper.match(/(?:S\/N|SERIAL\s*(?:NO\.?|NUMBER)?)\s*[:#\-]?\s*([A-Z0-9]{8,22})/);
@@ -982,7 +1357,6 @@
                 serialNumber = labeledSerialMatch[1];
             }
 
-            // 3. Detect Brand
             let brand = '';
             const knownBrands = [
                 { key: 'SAMSUNG', label: 'Samsung' },
@@ -1005,7 +1379,6 @@
                 }
             }
 
-            // 4. Detect Model Number
             let modelNumber = '';
             const labeledModelMatch = upper.match(/(?:MODEL(?:\s*(?:NO\.?|CODE|NUMBER))?)\s*[:#\-]?\s*([A-Z0-9-]{5,20})/);
             if (labeledModelMatch) {
@@ -1019,7 +1392,6 @@
                 else if (onnModel) modelNumber = onnModel[1];
             }
 
-            // 5. Onn TV Signature Rule (FD... serial or M24054-MT / M24086-MT board code)
             let screenNotes = '';
             if (serialNumber.startsWith('FD') || boardCode.startsWith('M24')) {
                 if (!brand) brand = 'Onn';
@@ -1035,12 +1407,7 @@
                 if (boardCode) screenNotes = screenNotes ? `${screenNotes} (Board: ${boardCode})` : `Board: ${boardCode}`;
             }
 
-            return {
-                brand,
-                modelNumber,
-                serialNumber,
-                screenSize: screenNotes
-            };
+            return { brand, modelNumber, serialNumber, screenSize: screenNotes };
         };
 
         const uploadStickerToImgBB = async (dataUrl) => {
@@ -1391,7 +1758,620 @@
             chatInput.value = '';
             askAI(q);
         });
+    </script>
 
+    <!-- Three.js Realistic 3D Exploded TV Teardown Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+    (function(){
+        const wrap = document.getElementById('explode');
+        const stage = document.getElementById('xd-stage');
+        const canvas = document.getElementById('tv3d');
+        const nav = document.getElementById('main-nav');
+        const toggleBtn = document.getElementById('xd-toggle-btn');
+        const toggleLabel = document.getElementById('xd-toggle-label');
+
+        const INFO = [
+            ["Front Bezel & Stand", "Cracked or loose trim, a dead power button, broken IR sensor, or missing stand legs.", "TekShawn can re-seat or replace trim and mount your TV cleanly.", "repair"],
+            ["4K LCD Glass Panel", "Cracks, spiderweb impact damage, black patches, vertical lines, or dark spots. Replacing a panel costs more than a new TV.", "Recycle it free as a member (65\" and under) while we harvest the working internal boards.", "recycle"],
+            ["LED Backlight Array & Diffuser", "Dark or dim picture while audio still plays, purple/blue tint, or shadowy corners.", "TekShawn diagnoses backlight faults, and we harvest working LED strips from donor TVs.", "repair"],
+            ["Stamped Steel Chassis", "Internal structural frame that shields EMI and mounts all circuit boards. A bent frame indicates heavy drop damage.", "We separate and recycle the steel and aluminum responsibly.", "recycle"],
+            ["Main Control Board (HDMI/CPU)", "No startup, boot loops, no picture with sound, or dead HDMI/Wi-Fi ports.", "Tested OEM main boards harvested from donor TVs, sold on our eBay store.", "part"],
+            ["Power Supply Board (PSU)", "TV won't turn on, blinking standby LED, relay clicking sounds, or random power-offs.", "Tested OEM power boards harvested from donor TVs, sold on our eBay store.", "part"],
+            ["T-Con Board & Ribbon Cables", "Vertical colored lines, half-screen image, solarized/washed-out colors, or horizontal jitter.", "Tested OEM T-Con boards harvested from donor TVs, sold on our eBay store.", "part"],
+            ["Stereo Speaker Enclosures", "Crackling, buzzing, muffled audio, or zero sound while picture works normally.", "TekShawn diagnoses audio faults and replaces blown speaker modules.", "repair"],
+            ["Molded Back Cover & Label", "Cracked rear shell, missing screws, or damaged VESA mounts. Houses the model & serial sticker.", "Scan that back sticker in our Label Scanner above, then book a pickup.", "recycle"]
+        ];
+
+        const CTA = {
+            repair: ["Visit TekShawn", "https://www.tekshawn.com"],
+            part: ["Browse Parts on eBay", "https://www.ebay.com/usr/ash-recycling"],
+            recycle: ["Book a Pickup", "#booking"]
+        };
+
+        const $ = id => document.getElementById(id);
+        const dots = $('xd-dots');
+
+        INFO.forEach((item, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = i + 1;
+            b.setAttribute('aria-label', 'Part ' + (i + 1) + ': ' + item[0]);
+            b.className = 'w-7 h-7 rounded-full text-xs font-bold border border-steelGray text-gray-300 hover:border-neonGreen transition';
+            b.onclick = () => goTo(i);
+            dots.appendChild(b);
+        });
+
+        function setPanel(i) {
+            const d = dots.children;
+            for (let k = 0; k < d.length; k++) {
+                d[k].className = 'w-7 h-7 rounded-full text-xs font-bold border transition ' + (
+                    k === i
+                        ? 'bg-neonGreen text-obsidian border-neonGreen'
+                        : 'border-steelGray text-gray-300 hover:border-neonGreen'
+                );
+            }
+            const cta = $('xd-cta');
+            if (i < 0) {
+                $('xd-step').textContent = 'Ash Recycling 3D Teardown';
+                $('xd-title').textContent = 'Every TV is a stack of parts';
+                $('xd-faults').textContent = 'Scroll down or click "Explode TV" to separate the layers, drag to orbit 360°, or tap any part.';
+                $('xd-fix').textContent = 'Working boards get tested and reused. Non-usable materials are recycled responsibly.';
+                cta.textContent = 'Book a Pickup';
+                cta.href = '#booking';
+                cta.removeAttribute('target');
+                return;
+            }
+            const p = INFO[i];
+            const c = CTA[p[3]];
+            $('xd-step').textContent = 'Part ' + (i + 1) + ' of ' + INFO.length;
+            $('xd-title').textContent = p[0];
+            $('xd-faults').textContent = p[1];
+            $('xd-fix').textContent = p[2];
+            cta.textContent = c[0];
+            cta.href = c[1];
+            if (c[1][0] === '#') {
+                cta.removeAttribute('target');
+            } else {
+                cta.target = '_blank';
+                cta.rel = 'noopener noreferrer';
+            }
+        }
+        setPanel(-1);
+
+        function navHeight() {
+            return nav ? nav.offsetHeight : 80;
+        }
+
+        function range() {
+            return Math.max(1, wrap.offsetHeight - stage.clientHeight);
+        }
+
+        function prog() {
+            const topOffset = navHeight();
+            const scrolled = topOffset - wrap.getBoundingClientRect().top;
+            return Math.min(1, Math.max(0, scrolled / range()));
+        }
+
+        function goTo(i) {
+            const p = 0.22 + (i + 0.5) / INFO.length * 0.78;
+            const targetScroll = window.scrollY + wrap.getBoundingClientRect().top - navHeight() + p * range();
+            window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const currentP = prog();
+            if (currentP < 0.2) {
+                goTo(0);
+            } else {
+                window.scrollTo({
+                    top: window.scrollY + wrap.getBoundingClientRect().top - navHeight(),
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        let R;
+        try {
+            if (!window.THREE) throw new Error('Three.js not loaded');
+            R = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        } catch (err) {
+            wrap.style.height = 'auto';
+            stage.style.position = 'relative';
+            stage.style.top = '0';
+            stage.style.height = 'auto';
+            stage.style.minHeight = '28rem';
+            canvas.style.display = 'none';
+            if ($('xd-hint')) $('xd-hint').style.display = 'none';
+            return;
+        }
+
+        R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        R.toneMapping = THREE.ACESFilmicToneMapping;
+        R.toneMappingExposure = 1.15;
+
+        const S = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+
+        // 3-Point Studio Lighting Rig for Realistic Metallic & Glass Reflections
+        S.add(new THREE.HemisphereLight(0xdbeafe, 0x111812, 0.75));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+        keyLight.position.set(6, 8, 10);
+        S.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x39ff14, 0.85);
+        rimLight.position.set(-8, 4, -7);
+        S.add(rimLight);
+
+        const fillLight = new THREE.PointLight(0x93c5fd, 0.7, 30);
+        fillLight.position.set(-5, -3, 7);
+        S.add(fillLight);
+
+        const tv = new THREE.Group();
+        S.add(tv);
+
+        const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.5, metalness: 0.2 }, o || {}));
+        const B = (g, w, h, d, m, x, y, z) => {
+            const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+            o.position.set(x || 0, y || 0, z || 0);
+            g.add(o);
+            return o;
+        };
+        const Cy = (g, r, l, m, x, y, z, rx = Math.PI / 2, rz = 0) => {
+            const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 24), m);
+            o.rotation.x = rx;
+            o.rotation.z = rz;
+            o.position.set(x || 0, y || 0, z || 0);
+            g.add(o);
+            return o;
+        };
+
+        // Procedural PCB Texture Generator (Silkscreen, Copper Traces & IC Pads)
+        function createPcbTexture(baseHex, traceHex, labelText) {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = baseHex;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Fine copper traces
+            ctx.strokeStyle = traceHex;
+            ctx.lineWidth = 3;
+            for (let i = 20; i < 490; i += 22) {
+                ctx.beginPath();
+                ctx.moveTo(20, i);
+                ctx.lineTo(180 + (i % 90), i);
+                ctx.lineTo(220 + (i % 90), i + 25);
+                ctx.lineTo(490, i + 25);
+                ctx.stroke();
+            }
+            // Gold solder vias
+            ctx.fillStyle = '#eab308';
+            for (let x = 32; x < 480; x += 36) {
+                for (let y = 32; y < 480; y += 44) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            // White silkscreen markings
+            ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(12, 12, 488, 488);
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.font = 'bold 22px monospace';
+            ctx.fillText(labelText, 26, 44);
+            ctx.font = '14px monospace';
+            ctx.fillText('REV 2.4 • ROHS • ASH-OEM', 26, 484);
+
+            const t = new THREE.CanvasTexture(c);
+            t.anisotropy = 4;
+            return t;
+        }
+
+        // Procedural Back Sticker Texture
+        function createBackLabelTexture() {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 280;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, 512, 280);
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(10, 10, 492, 260);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 26px Inter, sans-serif';
+            ctx.fillText('ASH RECYCLING • 65" 4K UHD TV', 26, 54);
+            ctx.font = 'bold 21px monospace';
+            ctx.fillText('MODEL NO: 100012587', 26, 102);
+            ctx.fillText('SERIAL:   FD2403542G55000442', 26, 138);
+            ctx.font = '16px monospace';
+            ctx.fillText('VENTURA, CA 93004 • TEKSHAWN VERIFIED', 26, 174);
+            for (let x = 26; x < 470; x += 7) {
+                ctx.fillRect(x, 198, (x % 14 === 0) ? 4 : 2, 52);
+            }
+            return new THREE.CanvasTexture(c);
+        }
+
+        // Realistic 4K HDR Screen Display Texture
+        const tc = document.createElement('canvas');
+        tc.width = 1024;
+        tc.height = 576;
+        const cx = tc.getContext('2d');
+        const gr = cx.createLinearGradient(0, 0, 1024, 576);
+        gr.addColorStop(0, '#071c14');
+        gr.addColorStop(0.45, '#134e2a');
+        gr.addColorStop(1, '#22c55e');
+        cx.fillStyle = gr;
+        cx.fillRect(0, 0, 1024, 576);
+
+        // Ambient glow wave on screen
+        const rad = cx.createRadialGradient(760, 190, 20, 760, 190, 340);
+        rad.addColorStop(0, 'rgba(57, 255, 20, 0.55)');
+        rad.addColorStop(1, 'rgba(57, 255, 20, 0)');
+        cx.fillStyle = rad;
+        cx.fillRect(0, 0, 1024, 576);
+
+        // Subtle glass reflection diagonal
+        cx.fillStyle = 'rgba(255,255,255,0.06)';
+        cx.beginPath();
+        cx.moveTo(0, 0);
+        cx.lineTo(480, 0);
+        cx.lineTo(240, 576);
+        cx.lineTo(0, 576);
+        cx.closePath();
+        cx.fill();
+
+        cx.fillStyle = '#39ff14';
+        cx.font = 'bold 22px Inter, sans-serif';
+        cx.fillText('4K UHD • HDR10 • VENTURA, CA', 74, 235);
+        cx.fillStyle = '#ffffff';
+        cx.font = '900 84px Inter, sans-serif';
+        cx.fillText('ASH', 70, 325);
+        cx.font = '700 44px Inter, sans-serif';
+        cx.fillStyle = '#e2e8f0';
+        cx.fillText('RECYCLING', 74, 380);
+        cx.font = '500 20px Inter, sans-serif';
+        cx.fillStyle = '#94a3b8';
+        cx.fillText('Powered by TekShawn TV Repair & Parts Recovery', 74, 425);
+        const screenTex = new THREE.CanvasTexture(tc);
+        screenTex.anisotropy = 4;
+
+        const mainPcbTex = createPcbTexture('#146c38', '#22a355', 'MAIN BOARD BN94-13282F');
+        const psuPcbTex = createPcbTexture('#1b7a43', '#2eb866', 'POWER SUPPLY BN44-00874C');
+        const tconPcbTex = createPcbTexture('#0f5c32', '#1f9954', 'T-CON 6871L-6380J');
+        const backLabelTex = createBackLabelTexture();
+
+        const parts = [];
+        function mk(rest, ex, fn) {
+            const g = new THREE.Group();
+            fn(g);
+            g.position.z = rest;
+            g.userData = { idx: parts.length };
+            tv.add(g);
+            parts.push({ g: g, rest: rest, ex: ex });
+        }
+
+        // 0: Front Bezel + Brushed Aluminum Bottom Trim & TV Stand Legs
+        mk(0.22, 3.6, g => {
+            const darkBezel = M(0x111316, { roughness: 0.28, metalness: 0.45 });
+            const brushedMetal = M(0x94a3b8, { roughness: 0.25, metalness: 0.88 });
+            // Ultra-thin 4-sided bezel frame
+            B(g, 6.46, 0.09, 0.14, darkBezel, 0, 1.81, 0);
+            B(g, 6.46, 0.13, 0.14, darkBezel, 0, -1.81, 0);
+            B(g, 0.09, 3.7, 0.14, darkBezel, -3.185, 0, 0);
+            B(g, 0.09, 3.7, 0.14, darkBezel, 3.185, 0, 0);
+            // Metallic bottom chin accent bar
+            B(g, 6.46, 0.03, 0.15, brushedMetal, 0, -1.88, 0.01);
+            // Center IR receiver housing & glowing green standby LED
+            B(g, 0.42, 0.07, 0.12, darkBezel, 0, -1.91, -0.01);
+            B(g, 0.09, 0.025, 0.02, M(0x39ff14, { emissive: 0x39ff14, emissiveIntensity: 1.6 }), 0, -1.91, 0.06);
+            // Left & Right Brushed Metal Stand Legs
+            [-2.25, 2.25].forEach(sx => {
+                const leg = new THREE.Group();
+                leg.position.set(sx, -1.88, 0);
+                // Vertical neck
+                B(leg, 0.1, 0.26, 0.12, brushedMetal, 0, -0.12, -0.05);
+                // Front & rear angled feet
+                const frontFoot = B(leg, 0.08, 0.05, 0.65, brushedMetal, 0, -0.25, 0.22);
+                frontFoot.rotation.y = sx < 0 ? 0.22 : -0.22;
+                const rearFoot = B(leg, 0.08, 0.05, 0.55, brushedMetal, 0, -0.25, -0.26);
+                rearFoot.rotation.y = sx < 0 ? -0.22 : 0.22;
+                g.add(leg);
+            });
+        });
+
+        // 1: 4K LCD Glass Panel with Polarizer & Gloss Reflection
+        mk(0.11, 2.35, g => {
+            B(g, 6.26, 3.52, 0.045, M(0xffffff, {
+                map: screenTex,
+                emissive: 0xffffff,
+                emissiveMap: screenTex,
+                emissiveIntensity: 0.85,
+                roughness: 0.12,
+                metalness: 0.1
+            }));
+            // Black glass border mask
+            B(g, 6.3, 3.56, 0.02, M(0x090b0d, { roughness: 0.2 }), 0, 0, -0.025);
+        });
+
+        // 2: LED Backlight Array & Optical Diffuser Sheet
+        mk(0.01, 1.15, g => {
+            // Translucent optical diffuser plate
+            B(g, 6.2, 3.48, 0.04, M(0xe2e8f0, { transparent: true, opacity: 0.42, roughness: 0.25 }), 0, 0, 0.02);
+            // White reflective backsheet
+            B(g, 6.18, 3.46, 0.02, M(0xf8fafc, { roughness: 0.6 }), 0, 0, -0.03);
+            // 4 horizontal LED backlight strips with glowing lenses
+            const stripMat = M(0xcbd5e1, { metalness: 0.5 });
+            const diodeMat = M(0xfffbeb, { emissive: 0xfef08a, emissiveIntensity: 1.5 });
+            [-1.2, -0.4, 0.4, 1.2].forEach(ry => {
+                B(g, 5.8, 0.06, 0.015, stripMat, 0, ry, -0.01);
+                for (let lx = -2.6; lx <= 2.6; lx += 0.52) {
+                    Cy(g, 0.045, 0.025, diodeMat, lx, ry, 0.005);
+                }
+            });
+        });
+
+        // 3: Stamped Galvanized Steel Chassis Frame
+        mk(-0.09, 0, g => {
+            const steel = M(0x94a3b8, { metalness: 0.82, roughness: 0.32 });
+            const darkSteel = M(0x64748b, { metalness: 0.75, roughness: 0.4 });
+            // Outer perimeter steel frame
+            B(g, 6.32, 0.18, 0.09, steel, 0, 1.72, 0);
+            B(g, 6.32, 0.18, 0.09, steel, 0, -1.72, 0);
+            B(g, 0.18, 3.54, 0.09, steel, -3.08, 0, 0);
+            B(g, 0.18, 3.54, 0.09, steel, 3.08, 0, 0);
+            // Cross ribs & VESA reinforcement plate
+            B(g, 6.1, 0.16, 0.05, darkSteel, 0, 0.65, -0.02);
+            B(g, 6.1, 0.16, 0.05, darkSteel, 0, -0.65, -0.02);
+            B(g, 0.16, 3.3, 0.05, darkSteel, -1.1, 0, -0.02);
+            B(g, 0.16, 3.3, 0.05, darkSteel, 1.1, 0, -0.02);
+            B(g, 1.5, 1.5, 0.04, steel, 0, 0, -0.03);
+        });
+
+        // 4: Main Control Board (with Heatsink, Coils & Chrome HDMI/USB Ports)
+        mk(-0.18, -1.35, g => {
+            B(g, 2.25, 1.55, 0.035, M(0xffffff, { map: mainPcbTex, roughness: 0.4, metalness: 0.2 }), -1.35, 0.28, 0);
+            // Black anodized finned CPU heatsink
+            const sink = M(0x18181b, { metalness: 0.7, roughness: 0.3 });
+            B(g, 0.62, 0.62, 0.09, sink, -1.45, 0.48, -0.06);
+            for (let f = -0.25; f <= 0.25; f += 0.1) {
+                B(g, 0.6, 0.03, 0.05, sink, -1.45, 0.48 + f, -0.12);
+            }
+            // Copper & ferrite inductors + RAM chips
+            B(g, 0.32, 0.32, 0.06, M(0x1e293b), -0.78, 0.55, -0.045);
+            B(g, 0.32, 0.32, 0.06, M(0x1e293b), -0.78, 0.12, -0.045);
+            Cy(g, 0.12, 0.08, M(0xb45309, { metalness: 0.85, roughness: 0.25 }), -1.95, 0.65, -0.055);
+            Cy(g, 0.12, 0.08, M(0xb45309, { metalness: 0.85, roughness: 0.25 }), -1.95, 0.32, -0.055);
+            // Chrome HDMI, USB & Optical Audio side ports
+            const chrome = M(0xe2e8f0, { metalness: 0.92, roughness: 0.18 });
+            for (let p = 0; p < 4; p++) {
+                B(g, 0.26, 0.14, 0.08, chrome, -2.42, 0.75 - p * 0.28, -0.05);
+            }
+            // Bottom Ethernet & Coax tuner barrel
+            B(g, 0.26, 0.24, 0.18, chrome, -1.8, -0.45, -0.1);
+            Cy(g, 0.11, 0.26, chrome, -1.25, -0.45, -0.14);
+        });
+
+        // 5: Power Supply Board (PSU with Transformers & Radial Capacitors)
+        mk(-0.18, -2.25, g => {
+            B(g, 1.65, 1.95, 0.035, M(0xffffff, { map: psuPcbTex, roughness: 0.4, metalness: 0.2 }), 1.88, 0.22, 0);
+            // High-voltage yellow switching transformers
+            const yellowTape = M(0xfacc15, { roughness: 0.35, metalness: 0.1 });
+            const ferrite = M(0x1e293b, { roughness: 0.4 });
+            B(g, 0.54, 0.54, 0.24, yellowTape, 1.75, 0.15, -0.13);
+            B(g, 0.62, 0.22, 0.26, ferrite, 1.75, 0.15, -0.13);
+            B(g, 0.42, 0.42, 0.2, yellowTape, 1.75, -0.48, -0.11);
+            // Electrolytic capacitors with shiny aluminum vent tops
+            const capBody = M(0x0f172a, { roughness: 0.3 });
+            const capTop = M(0xe2e8f0, { metalness: 0.9, roughness: 0.2 });
+            [
+                [1.38, 0.85, 0.16, 0.28],
+                [1.76, 0.85, 0.16, 0.28],
+                [2.14, 0.85, 0.16, 0.28],
+                [2.32, 0.15, 0.11, 0.22],
+                [2.32, -0.22, 0.11, 0.22]
+            ].forEach(([cxPos, cyPos, rad, len]) => {
+                Cy(g, rad, len, capBody, cxPos, cyPos, -len / 2 - 0.015);
+                Cy(g, rad * 0.92, 0.015, capTop, cxPos, cyPos, -len - 0.016);
+            });
+            // Silver aluminum heatsink bar + white AC power socket
+            B(g, 0.12, 1.2, 0.22, M(0xcbd5e1, { metalness: 0.85, roughness: 0.25 }), 1.25, 0.05, -0.12);
+            B(g, 0.32, 0.22, 0.18, M(0xf8fafc), 2.35, -0.62, -0.1);
+        });
+
+        // 6: T-Con Board & Gold LVDS Flex Ribbon Cables
+        mk(-0.18, -1.75, g => {
+            B(g, 1.35, 0.56, 0.03, M(0xffffff, { map: tconPcbTex, roughness: 0.4 }), 0.35, -1.28, 0);
+            // Timing controller IC & silver shield
+            B(g, 0.44, 0.28, 0.05, M(0x111827), 0.35, -1.28, -0.04);
+            B(g, 0.28, 0.22, 0.04, M(0xcbd5e1, { metalness: 0.85 }), -0.1, -1.28, -0.035);
+            // Twin gold-amber Kapton flex ribbon cables
+            const flexMat = M(0xf59e0b, { metalness: 0.65, roughness: 0.25 });
+            B(g, 0.46, 0.26, 0.012, flexMat, 0.06, -0.92, 0.015);
+            B(g, 0.46, 0.26, 0.012, flexMat, 0.64, -0.92, 0.015);
+        });
+
+        // 7: Acoustic Stereo Speaker Modules (Enclosures, Cones & Dust Caps)
+        mk(-0.18, -3.1, g => {
+            const boxMat = M(0x18181b, { roughness: 0.55 });
+            const coneMat = M(0x27272a, { roughness: 0.7 });
+            const ringMat = M(0x39ff14, { emissive: 0x39ff14, emissiveIntensity: 0.35 });
+            [-2.35, 2.35].forEach(sx => {
+                // Molded bass-reflex enclosure
+                B(g, 0.92, 0.44, 0.22, boxMat, sx, -1.32, 0);
+                // Dual driver cones per speaker module
+                [-0.22, 0.22].forEach(dx => {
+                    Cy(g, 0.16, 0.05, ringMat, sx + dx, -1.32, -0.11);
+                    Cy(g, 0.13, 0.06, coneMat, sx + dx, -1.32, -0.12);
+                    Cy(g, 0.05, 0.07, M(0x09090b, { roughness: 0.3 }), sx + dx, -1.32, -0.13);
+                });
+            });
+        });
+
+        // 8: Molded ABS Back Cover with Vents, VESA Mounts & Serial Sticker
+        mk(-0.32, -4.35, g => {
+            const shell = M(0x1e2227, { roughness: 0.55, metalness: 0.15 });
+            const innerRidge = M(0x14171a, { roughness: 0.65 });
+            // Main sculpted rear panel
+            B(g, 6.42, 3.66, 0.08, shell, 0, 0, 0);
+            B(g, 5.9, 3.2, 0.06, innerRidge, 0, 0, -0.05);
+            // Upper heat dissipation vent louvers
+            const ventMat = M(0x090b0d);
+            for (let row = 0; row < 4; row++) {
+                B(g, 2.1, 0.04, 0.02, ventMat, -1.35, 1.32 - row * 0.12, -0.085);
+                B(g, 2.1, 0.04, 0.02, ventMat, 1.35, 1.32 - row * 0.12, -0.085);
+            }
+            // Brass VESA 400x300 wall-mount screw bosses
+            const brass = M(0xfacc15, { metalness: 0.9, roughness: 0.25 });
+            [-0.65, 0.65].forEach(vx => {
+                [-0.48, 0.48].forEach(vy => {
+                    Cy(g, 0.08, 0.04, brass, vx, vy, -0.08);
+                });
+            });
+            // Scannable Ash Recycling / TekShawn Model & Serial Label
+            B(g, 1.25, 0.68, 0.012, M(0xffffff, { map: backLabelTex, roughness: 0.4 }), 1.85, -1.02, -0.085);
+        });
+
+        // Selection Highlight Wireframe Bounding Boxes
+        tv.updateMatrixWorld(true);
+        parts.forEach(p => {
+            const bb = new THREE.Box3().setFromObject(p.g);
+            const s = bb.getSize(new THREE.Vector3());
+            const c = bb.getCenter(new THREE.Vector3()).sub(p.g.position);
+            const h = new THREE.Group();
+            h.userData.hl = true;
+            h.position.copy(c);
+            const f = new THREE.Mesh(
+                new THREE.BoxGeometry(s.x + 0.12, s.y + 0.12, s.z + 0.12),
+                new THREE.MeshBasicMaterial({ color: 0x39ff14, transparent: true, opacity: 0.1, depthWrite: false })
+            );
+            f.userData.hl = true;
+            const e = new THREE.LineSegments(
+                new THREE.EdgesGeometry(f.geometry),
+                new THREE.LineBasicMaterial({ color: 0x76ff03 })
+            );
+            e.userData.hl = true;
+            h.add(f, e);
+            h.visible = false;
+            p.g.add(h);
+            p.h = h;
+        });
+
+        let W = 1, H = 1, aspect = 1, baseZ = 14.5, zoomOffset = 0;
+        function size() {
+            const topOff = navHeight();
+            stage.style.top = topOff + 'px';
+            stage.style.height = 'calc(100vh - ' + topOff + 'px)';
+            W = Math.max(1, stage.clientWidth);
+            H = Math.max(1, stage.clientHeight);
+            aspect = W / H;
+            R.setSize(W, H, false);
+            cam.aspect = aspect;
+            baseZ = Math.max(13.8, 9.8 / (0.63 * aspect));
+            cam.position.set(0, 0.55, Math.max(8, baseZ + zoomOffset));
+            cam.lookAt(0, 0, 0);
+            cam.updateProjectionMatrix();
+            tv.position.x = aspect > 1.15 ? -1.8 : 0;
+            tv.position.y = aspect > 1.15 ? 0 : 1.35;
+        }
+        size();
+        window.addEventListener('resize', size);
+
+        // Optional Shift+Wheel Zoom on Canvas
+        canvas.addEventListener('wheel', ev => {
+            if (!ev.shiftKey) return;
+            ev.preventDefault();
+            zoomOffset = Math.max(-5, Math.min(6, zoomOffset + ev.deltaY * 0.005));
+            cam.position.z = Math.max(8, baseZ + zoomOffset);
+        }, { passive: false });
+
+        let e = 0, mx = 0, my = 0, dragRotY = 0, dragRotX = 0, act = -2, vis = true;
+        const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let dn = null;
+        let lastDrag = null;
+
+        canvas.addEventListener('pointerdown', ev => {
+            dn = [ev.clientX, ev.clientY];
+            lastDrag = [ev.clientX, ev.clientY];
+        });
+
+        canvas.addEventListener('pointermove', ev => {
+            mx = ev.offsetX / W - 0.5;
+            my = ev.offsetY / H - 0.5;
+            if (lastDrag) {
+                const dx = ev.clientX - lastDrag[0];
+                const dy = ev.clientY - lastDrag[1];
+                dragRotY += dx * 0.009;
+                dragRotX = Math.max(-0.75, Math.min(0.75, dragRotX + dy * 0.007));
+                lastDrag = [ev.clientX, ev.clientY];
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            lastDrag = null;
+        });
+
+        canvas.addEventListener('pointerup', ev => {
+            lastDrag = null;
+            if (!dn) return;
+            const dist = Math.hypot(ev.clientX - dn[0], ev.clientY - dn[1]);
+            dn = null;
+            if (dist > 6) return;
+
+            const rc = new THREE.Raycaster();
+            const v = new THREE.Vector2((ev.offsetX / W) * 2 - 1, -(ev.offsetY / H) * 2 + 1);
+            rc.setFromCamera(v, cam);
+            const hit = rc.intersectObjects(tv.children, true).find(h => !h.object.userData.hl);
+            if (!hit) return;
+
+            let o = hit.object;
+            while (o.parent && o.parent !== tv) o = o.parent;
+            if (o.userData.idx !== undefined) goTo(o.userData.idx);
+        });
+
+        new IntersectionObserver(en => {
+            vis = en[0].isIntersecting;
+        }, { threshold: 0.01 }).observe(wrap);
+
+        function frame(t) {
+            requestAnimationFrame(frame);
+            if (!vis) return;
+
+            const p = prog();
+            const k = Math.min(1, p / 0.2);
+            const tgt = k * k * (3 - 2 * k);
+            e = rm ? tgt : e + (tgt - e) * 0.12;
+
+            const i = p < 0.2 ? -1 : Math.min(INFO.length - 1, Math.floor((p - 0.2) / 0.8 * INFO.length));
+            if (i !== act) {
+                act = i;
+                setPanel(i);
+                if ($('xd-hint')) $('xd-hint').style.opacity = i < 0 ? 1 : 0;
+                if (toggleLabel) toggleLabel.textContent = i < 0 ? 'Explode TV' : 'Assemble TV';
+            }
+
+            parts.forEach((q, n) => {
+                q.g.position.z = q.rest + (q.ex - q.rest) * e;
+                q.h.visible = n === i;
+            });
+
+            if (i >= 0) {
+                const mat = parts[i].h.children[0].material;
+                mat.opacity = 0.08 + 0.06 * Math.sin(t * 0.005);
+            }
+
+            tv.rotation.y = -0.65 * e + mx * 0.22 + dragRotY;
+            tv.rotation.x = 0.16 * e + my * 0.1 + dragRotX;
+            tv.position.z = 0.5 * e;
+
+            R.render(S, cam);
+        }
+        requestAnimationFrame(frame);
+    })();
     </script>
 </body>
 </html>
